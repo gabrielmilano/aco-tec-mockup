@@ -28,7 +28,9 @@ img,svg{display:block}
 .envolve{width:min(1180px,100% - 40px);margin-inline:auto}
 
 /* topo */
-.topo{position:sticky;top:0;z-index:20;background:rgba(28,32,35,.94);backdrop-filter:blur(8px);color:var(--galv)}
+.topo{position:fixed;top:0;left:0;right:0;z-index:20;color:var(--galv);transition:background .3s}
+.topo.solido{background:rgba(28,32,35,.94);backdrop-filter:blur(8px)}
+section[id]{scroll-margin-top:68px}
 .topo .envolve{display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px}
 .marca{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
 .marca svg{width:34px;height:34px}
@@ -46,18 +48,20 @@ img,svg{display:block}
 .menu .bt{padding:10px 16px;font-size:15px;opacity:1}
 
 /* abertura */
-.abertura{position:relative;background:var(--grafite);color:var(--galv);overflow:hidden;padding:88px 0 96px}
-.abertura::before{content:"";position:absolute;inset:0;opacity:.035;background:repeating-linear-gradient(90deg,#fff 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,transparent 0 37px,#fff 37px 38px)}
-.abertura .envolve{position:relative;display:grid;grid-template-columns:1.35fr .65fr;gap:56px;align-items:end}
-.abertura h1{font-size:clamp(40px,6.4vw,84px);line-height:.98;font-weight:850;font-variation-settings:var(--largo);letter-spacing:-.02em;color:#fff;max-width:13ch}
-.solda{width:min(560px,100%);height:34px;margin:26px 0 30px;overflow:visible}
-.solda path{fill:none;stroke-linecap:round;stroke-linejoin:round}
-.abertura p.sub{font-size:20px;max-width:46ch;color:#C9CED2}
-.acoes{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
-.ficha{border-left:2px solid #3A4146;padding-left:28px;font-size:16px;color:#C9CED2}
-.ficha dt{font-size:14px;color:var(--aco-claro);margin-top:18px}
-.ficha dt:first-child{margin-top:0}
-.ficha dd{font-weight:650;color:#fff;font-size:18px}
+.abertura{padding:0;position:relative;background:#0F1214;color:var(--galv);overflow:hidden;min-height:max(660px,min(100svh,960px));display:flex;flex-direction:column}
+.cena{position:absolute;inset:0}
+.cena img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;animation:entra 2.6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes entra{from{transform:scale(1.08);filter:brightness(.35)}to{transform:none;filter:none}}
+.veu{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,14,16,.82) 0,rgba(12,14,16,.3) 28%,rgba(12,14,16,0) 52%,rgba(12,14,16,.45) 80%,rgba(12,14,16,.92) 100%),linear-gradient(90deg,rgba(12,14,16,.7) 0,rgba(12,14,16,.2) 42%,rgba(12,14,16,0) 60%)}
+.cena canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.abertura .conteudo{position:relative;flex:1;display:flex;flex-direction:column;justify-content:center;padding:112px 0 56px}
+.abertura h1{font-size:clamp(30px,3vw,43px);line-height:1.12;font-weight:760;font-variation-settings:"wdth" 108;letter-spacing:-.01em;color:#fff;max-width:22ch;text-wrap:balance}
+.abertura p.sub{margin-top:18px;font-size:18px;max-width:42ch;color:#D3D8DB}
+.acoes{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.abertura .bt-linha{color:#fff}
+.ficha{position:relative;display:flex;flex-wrap:wrap;gap:16px 56px;padding:22px 0 34px;border-top:1px solid rgba(255,255,255,.24)}
+.ficha dt{font-size:13px;color:var(--aco-claro)}
+.ficha dd{font-weight:620;color:#fff;font-size:16px}
 
 /* serviços */
 section{padding:96px 0}
@@ -123,9 +127,12 @@ footer .envolve{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20
 
 @media (max-width:900px){
   .menu a:not(.bt){display:none}
-  .abertura{padding:56px 0 64px}
-  .abertura .envolve,.orc,.onde .envolve{grid-template-columns:1fr;gap:36px}
-  .ficha{border-left:0;padding-left:0;border-top:2px solid #3A4146;padding-top:24px}
+  .abertura{min-height:0}
+  .abertura .conteudo{justify-content:flex-start;padding:108px 0 min(300px,40svh)}
+  .cena img{object-position:60% 50%}
+  .abertura p.sub{font-size:17px}
+  .ficha{flex-direction:column;gap:12px}
+  .orc,.onde .envolve{grid-template-columns:1fr;gap:36px}
   .servicos{grid-template-columns:1fr}
   .serv,.serv:nth-child(odd),.serv:nth-child(even){padding:26px 0;border-right:0}
   .passos{grid-template-columns:1fr;gap:28px}
@@ -137,7 +144,7 @@ footer .envolve{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20
   .recibo{position:static}
   .mapa{aspect-ratio:1/1}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cena img{animation-name:clareia}@keyframes clareia{from{filter:brightness(.35)}to{filter:none}}}
 </style>
 </head>
 <body>
@@ -160,23 +167,24 @@ footer .envolve{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20
 
 <main>
 <section class="abertura" aria-labelledby="titulo">
-  <div class="envolve">
-    <div>
-      <h1 id="titulo">Metalúrgica em Criciúma, do projeto à montagem</h1>
-      <svg class="solda" viewBox="0 0 560 34" aria-hidden="true">
-        <path id="cordao" d="M4 17 C 14 4, 24 4, 30 17 S 46 30, 56 17 S 72 4, 82 17 S 98 30, 108 17 S 124 4, 134 17 S 150 30, 160 17 S 176 4, 186 17 S 202 30, 212 17 S 228 4, 238 17 S 254 30, 264 17 S 280 4, 290 17 S 306 30, 316 17 S 332 4, 342 17 S 358 30, 368 17 S 384 4, 394 17 S 410 30, 420 17 S 436 4, 446 17 S 462 30, 472 17 S 488 4, 498 17 S 514 30, 524 17 S 540 4, 556 17" stroke="#7E878E" stroke-width="7"/>
-        <path id="brasa" d="M4 17 C 14 4, 24 4, 30 17 S 46 30, 56 17 S 72 4, 82 17 S 98 30, 108 17 S 124 4, 134 17 S 150 30, 160 17 S 176 4, 186 17 S 202 30, 212 17 S 228 4, 238 17 S 254 30, 264 17 S 280 4, 290 17 S 306 30, 316 17 S 332 4, 342 17 S 358 30, 368 17 S 384 4, 394 17 S 410 30, 420 17 S 436 4, 446 17 S 462 30, 472 17 S 488 4, 498 17 S 514 30, 524 17 S 540 4, 556 17" stroke="#FFB13B" stroke-width="7"/>
-      </svg>
-      <p class="sub">Estruturas metálicas, portões, escadas, coberturas e peças sob medida. Fabricamos na nossa oficina na Vila Floresta II e montamos no seu endereço.</p>
-      <div class="acoes">
-        <a class="bt bt-zarcao" href="#orcamento">Montar meu orçamento</a>
-        <a class="bt bt-linha" href="https://wa.me/5548996174631?text=Ol%C3%A1%2C%20A%C3%A7o%20Tec!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Falar no WhatsApp</a>
-      </div>
+  <div class="cena" aria-hidden="true">
+    <img src="img/oficina-2400.webp" srcset="img/oficina-1500.webp 1500w, img/oficina-2400.webp 2400w" sizes="100vw" width="2400" height="1600" alt="" fetchpriority="high">
+    <div class="veu"></div>
+    <canvas id="faiscas"></canvas>
+  </div>
+  <div class="envolve conteudo">
+    <h1 id="titulo">Estruturas e serralheria sob medida, feitas na nossa oficina em Criciúma</h1>
+    <p class="sub">Galpões, portões, escadas, coberturas e peças. A gente mede, fabrica e monta no seu endereço.</p>
+    <div class="acoes">
+      <a class="bt bt-zarcao" href="#orcamento">Montar meu orçamento</a>
+      <a class="bt bt-linha" href="https://wa.me/5548996174631?text=Ol%C3%A1%2C%20A%C3%A7o%20Tec!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Falar no WhatsApp</a>
     </div>
+  </div>
+  <div class="envolve">
     <dl class="ficha">
-      <dt>Oficina</dt><dd>Rua 523, Vila Floresta II, Criciúma</dd>
-      <dt>Atendimento</dt><dd>Criciúma e região</dd>
-      <dt>Para</dt><dd>Casas, comércios e indústrias</dd>
+      <div><dt>Oficina</dt><dd>Rua 523, Vila Floresta II, Criciúma</dd></div>
+      <div><dt>Atendimento</dt><dd>Criciúma e região</dd></div>
+      <div><dt>Para</dt><dd>Casas, comércios e indústrias</dd></div>
     </dl>
   </div>
 </section>
@@ -289,7 +297,7 @@ footer .envolve{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20
   <div class="envolve">
     <span><b>Aço Tec</b>, metalúrgica em Criciúma</span>
     <span>(48) 99617-4631</span>
-    <p class="aviso"><strong>Prévia</strong> feita pela Negócios Smart com as informações públicas da Aço Tec (Google Maps e perfil do WhatsApp). As fotos dos serviços são ilustrativas (banco de imagens Pexels) e trocamos pelas obras de vocês. Serviços e textos a gente ajusta junto.</p>
+    <p class="aviso"><strong>Prévia</strong> feita pela Negócios Smart com as informações públicas da Aço Tec (Google Maps e perfil do WhatsApp). As fotos da página são ilustrativas (banco de imagens Pexels) e trocamos pelas obras de vocês. Serviços e textos a gente ajusta junto.</p>
   </div>
 </footer>
 
@@ -335,27 +343,60 @@ footer .envolve{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20
   });
   monta();
 
-  /* cordão de solda: desenha quente e esfria (uma vez, na abertura) */
-  var brasa = document.getElementById("brasa"), cordao = document.getElementById("cordao");
-  var L = brasa.getTotalLength();
+  /* cabeçalho escurece ao rolar */
+  var topo = document.querySelector(".topo");
+  function rola() { topo.classList.toggle("solido", window.scrollY > 40); }
+  window.addEventListener("scroll", rola, { passive: true }); rola();
+
+  /* faíscas saindo da ponta da tocha da foto */
+  var cena = document.querySelector(".cena"), cv = document.getElementById("faiscas"), ctx = cv.getContext("2d"), foto = cena.querySelector("img");
   var reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduz) { brasa.style.opacity = 0; return; }
-  [brasa, cordao].forEach(function (p) { p.style.strokeDasharray = L; p.style.strokeDashoffset = L; });
-  brasa.style.filter = "drop-shadow(0 0 6px rgba(255,140,40,.9))";
-  var t0 = null, DESENHA = 1600, ESFRIA = 1400;
-  function quadro(t) {
-    if (!t0) t0 = t;
-    var dt = t - t0, k = Math.min(dt / DESENHA, 1), e = 1 - Math.pow(1 - k, 3);
-    brasa.style.strokeDashoffset = L * (1 - e);
-    cordao.style.strokeDashoffset = L * (1 - Math.max(0, (dt - 350) / DESENHA));
-    if (dt > DESENHA * .6) {
-      var f = Math.min((dt - DESENHA * .6) / ESFRIA, 1);
-      brasa.style.opacity = 1 - f;
-    }
-    if (dt < DESENHA + ESFRIA + 400) requestAnimationFrame(quadro);
-    else { cordao.style.strokeDashoffset = 0; brasa.style.opacity = 0; }
+  var IW = 2400, IH = 1600, PX = 1355 / IW, PY = 1195 / IH, CHAO = 1218 / IH;
+  var dpr = Math.min(window.devicePixelRatio || 1, 2), W, H, ox, oy, esc, chao, ps = [], vis = true, rodando = false;
+  function mede() {
+    W = cena.clientWidth; H = cena.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var pos = getComputedStyle(foto).objectPosition.split(" ").map(function (v) { return parseFloat(v) / 100; });
+    esc = Math.max(W / IW, H / IH);
+    var iw = IW * esc, ih = IH * esc, dx = (W - iw) * pos[0], dy = (H - ih) * (pos[1] || .5);
+    ox = dx + PX * iw; oy = dy + PY * ih; chao = dy + CHAO * ih;
   }
-  setTimeout(function () { requestAnimationFrame(quadro); }, 300);
+  function solta(n) {
+    var k = esc / .6;
+    for (var i = 0; i < n; i++) {
+      var a = -Math.PI / 2 + (Math.random() - .5) * Math.PI * 1.5, v = (1.5 + Math.random() * 6.5) * k;
+      var vida = 22 + Math.random() * 48;
+      ps.push({ x: ox, y: oy, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: vida, T: vida, q: 0 });
+    }
+  }
+  function quadro() {
+    if (!vis || document.hidden) { rodando = false; return; }
+    ctx.clearRect(0, 0, W, H);
+    ctx.globalCompositeOperation = "lighter";
+    var pisca = reduz ? .8 : .55 + Math.random() * .55;
+    var g = ctx.createRadialGradient(ox, oy, 0, ox, oy, 70 * esc / .6 * pisca);
+    g.addColorStop(0, "rgba(200,225,255," + (.55 * pisca) + ")"); g.addColorStop(.35, "rgba(120,170,255," + (.18 * pisca) + ")"); g.addColorStop(1, "rgba(80,130,255,0)");
+    ctx.fillStyle = g; ctx.fillRect(ox - 200, oy - 200, 400, 400);
+    solta(reduz ? 1 : (Math.random() < .15 ? 14 : 3 + Math.random() * 4));
+    var k = esc / .6;
+    for (var i = ps.length - 1; i >= 0; i--) {
+      var p = ps[i];
+      p.vx *= .985; p.vy = p.vy * .985 + .2 * k; p.x += p.vx; p.y += p.vy; p.t--;
+      if (p.y > chao && p.vy > 0 && p.q < 2) { p.y = chao; p.vy *= -.32; p.vx *= .7; p.q++; }
+      if (p.t <= 0 || p.y > H) { ps.splice(i, 1); continue; }
+      var r = p.t / p.T, cor = r > .7 ? "255,244,210" : r > .35 ? "255,178,70" : "214,84,30";
+      ctx.strokeStyle = "rgba(" + cor + "," + Math.min(1, r * 1.6) + ")";
+      ctx.lineWidth = r > .7 ? 1.6 : 1.2;
+      ctx.beginPath(); ctx.moveTo(p.x - p.vx * 1.8, p.y - p.vy * 1.8); ctx.lineTo(p.x, p.y); ctx.stroke();
+    }
+    requestAnimationFrame(quadro);
+  }
+  function liga() { if (!rodando && vis && !document.hidden) { rodando = true; requestAnimationFrame(quadro); } }
+  mede();
+  window.addEventListener("resize", mede);
+  new IntersectionObserver(function (e) { vis = e[0].isIntersecting; liga(); }).observe(cena);
+  document.addEventListener("visibilitychange", liga);
+  setTimeout(liga, reduz ? 400 : 1300);
 })();
 </script>
 </body>
